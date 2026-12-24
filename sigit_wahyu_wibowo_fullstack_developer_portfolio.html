@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sigit Wahyu Wibowo — Fullstack Developer</title>
+
+    <!-- Bootstrap 5 CSS & Bootstrap Icons (CDN) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Inter & JetBrains Mono Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================================
+           Design Tokens & Base Styles
+           ========================================================= */
+        :root {
+            --teal: #4fd6b7;
+            --teal-dark: #25a88b;
+            --purple: #9b5de5;
+            --purple-dark: #8142cc;
+            --ink: #0f172a;
+            --muted: #475569;
+            --subtle: #64748b;
+            --surface: rgba(255, 255, 255, 0.78);
+            --surface-strong: rgba(255, 255, 255, 0.92);
+            --border-soft: rgba(148, 163, 184, 0.24);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #f8fafc;
+            color: var(--ink);
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .font-mono {
+            font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+        }
+
+        .text-teal {
+            color: var(--teal-dark) !important;
+        }
+
+        /* =========================================================
+           Animated Pastel Blurred Background Blobs
+           ========================================================= */
+        .background-hero {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            overflow: hidden;
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+            pointer-events: none;
+        }
+
+        .blob {
+            position: absolute;
+            border-radius: 9999px;
+            opacity: 0.55;
+            filter: blur(75px);
+            will-change: transform;
+        }
+
+        .blob-1 {
+            width: 34vw;
+            height: 34vw;
+            min-width: 240px;
+            min-height: 240px;
+            background: #bae6fd;
+            top: -8%;
+            left: -4%;
+            animation: float-slow-a 12s ease-in-out infinite;
+        }
+
+        .blob-2 {
+            width: 30vw;
+            height: 30vw;
+            min-width: 220px;
+            min-height: 220px;
+            background: #fbcfe8;
+            top: 28%;
+            left: 22%;
+            animation: float-slow-b 14s ease-in-out infinite;
+        }
+
+        .blob-3 {
+            width: 36vw;
+            height: 36vw;
+            min-width: 260px;
+            min-height: 260px;
+            background: #ddd6fe;
+            top: 5%;
+            right: -6%;
+            animation: float-slow-a 16s ease-in-out infinite reverse;
+        }
+
+        .blob-4 {
+            width: 28vw;
+            height: 28vw;
+            min-width: 220px;
+            min-height: 220px;
+            background: #99f6e4;
+            bottom: -6%;
+            left: 4%;
+            animation: float-slow-b 13s ease-in-out infinite reverse;
+        }
+
+        .blob-5 {
+            width: 26vw;
+            height: 26vw;
+            min-width: 200px;
+            min-height: 200px;
+            background: #f5d0fe;
+            bottom: 8%;
+            right: 12%;
+            animation: float-slow-a 15s ease-in-out infinite;
+        }
+
+        @keyframes float-slow-a {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(24px, -28px) scale(1.06); }
+        }
+
+        @keyframes float-slow-b {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-22px, 24px) scale(1.04); }
+        }
+
+        /* =========================================================
+           Glassmorphic Sticky Navbar
+           ========================================================= */
+        .custom-navbar {
+            padding: 1rem 0;
+            transition: background-color 0.3s ease, box-shadow 0.3s ease, padding 0.3s ease;
+        }
+
+        .custom-navbar.scrolled {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+            padding: 0.65rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.7);
+        }
+
+        .navbar-brand-code {
+            color: var(--purple);
+            font-size: 1.12rem;
+            letter-spacing: -0.02em;
+            text-decoration: none;
+        }
+
+        .navbar-brand-code span {
+            color: var(--ink);
+        }
+
+        .custom-navbar .nav-link {
+            font-weight: 500;
+            color: var(--muted);
+            font-size: 0.94rem;
+            transition: color 0.2s ease;
+        }
+
+        .custom-navbar .nav-link:hover,
+        .custom-navbar .nav-link.active {
+            color: var(--teal-dark);
+        }
+
+        /* Language Switcher Pill */
+        .lang-switch {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid var(--border-soft);
+            border-radius: 999px;
+            padding: 3px;
+            gap: 2px;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+        }
+
+        .lang-btn {
+            border: none;
+            background: transparent;
+            color: var(--subtle);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.25rem 0.65rem;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            line-height: 1.2;
+        }
+
+        .lang-btn:hover {
+            color: var(--ink);
+        }
+
+        .lang-btn.active {
+            background: linear-gradient(120deg, var(--teal-dark) 0%, var(--purple) 100%);
+            color: #fff;
+            box-shadow: 0 3px 8px rgba(37, 168, 139, 0.25);
+        }
+
+        /* =========================================================
+           Buttons
+           ========================================================= */
+        .btn-purple {
+            background: linear-gradient(135deg, var(--purple) 0%, #8b5cf6 100%);
+            color: #fff;
+            border: none;
+            font-weight: 600;
+            border-radius: 10px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+        }
+
+        .btn-purple:hover,
+        .btn-purple:focus {
+            color: #fff;
+            filter: brightness(1.06);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 22px rgba(155, 93, 229, 0.28);
+        }
+
+        .btn-ghost-dark {
+            background: rgba(255, 255, 255, 0.75);
+            border: 1px solid rgba(15, 23, 42, 0.16);
+            color: var(--ink);
+            font-weight: 600;
+            border-radius: 10px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-ghost-dark:hover {
+            background: #fff;
+            border-color: var(--ink);
+            color: var(--ink);
+            transform: translateY(-2px);
+        }
+
+        /* =========================================================
+           Hero Section & Concentric Avatar Orbit
+           ========================================================= */
+        .section-hero {
+            min-height: 100vh;
+            padding: 6.5rem 0 4rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .role-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            background: rgba(79, 214, 183, 0.16);
+            color: var(--teal-dark);
+            border: 1px solid rgba(79, 214, 183, 0.48);
+            border-radius: 999px;
+            padding: 0.35rem 0.95rem;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+        }
+
+        .hero-heading {
+            font-size: clamp(2.25rem, 5vw, 3.6rem);
+            font-weight: 800;
+            line-height: 1.08;
+            letter-spacing: -0.03em;
+            color: var(--ink);
+        }
+
+        /* Concentric Orbit Wrapper */
+        .avatar-orbit-stage {
+            position: relative;
+            width: min(360px, 86vw);
+            height: min(360px, 86vw);
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .orbit-ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid rgba(79, 214, 183, 0.3);
+            pointer-events: none;
+        }
+
+        .orbit-ring-1 {
+            width: 78%;
+            height: 78%;
+            border-color: rgba(79, 214, 183, 0.38);
+            animation: spin-slow 28s linear infinite;
+        }
+
+        .orbit-ring-2 {
+            width: 96%;
+            height: 96%;
+            border-style: dashed;
+            border-color: rgba(155, 93, 229, 0.25);
+            animation: spin-slow 40s linear infinite reverse;
+        }
+
+        .orbit-dot {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--teal);
+            top: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 10px rgba(79, 214, 183, 0.7);
+        }
+
+        .orbit-dot-purple {
+            background: var(--purple);
+            top: auto;
+            bottom: -5px;
+            box-shadow: 0 0 10px rgba(155, 93, 229, 0.65);
+        }
+
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .hero-avatar-frame {
+            position: relative;
+            width: 60%;
+            height: 60%;
+            border-radius: 50%;
+            padding: 6px;
+            background: linear-gradient(135deg, rgba(79, 214, 183, 0.65), rgba(155, 93, 229, 0.55));
+            box-shadow: 0 20px 45px rgba(15, 23, 42, 0.12);
+            z-index: 2;
+        }
+
+        .hero-avatar-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #e2e8f0;
+            border: 4px solid #ffffff;
+        }
+
+        /* Floating Tech Pills */
+        .floating-pill {
+            position: absolute;
+            z-index: 3;
+            background: rgba(255, 255, 255, 0.94);
+            border: 1px solid rgba(226, 232, 240, 0.95);
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.09);
+            border-radius: 10px;
+            padding: 0.35rem 0.75rem;
+            font-size: 0.78rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            backdrop-filter: blur(8px);
+        }
+
+        .pill-laravel {
+            top: 14%;
+            left: -2%;
+            color: #dc2626;
+            animation: bob 4.2s ease-in-out infinite;
+        }
+
+        .pill-postgres {
+            top: 10%;
+            right: -2%;
+            color: #2563eb;
+            animation: bob 4.8s ease-in-out infinite 0.5s;
+        }
+
+        .pill-node {
+            bottom: 14%;
+            left: 0%;
+            color: #16a34a;
+            animation: bob 4.5s ease-in-out infinite 1s;
+        }
+
+        .pill-docker {
+            bottom: 12%;
+            right: 2%;
+            color: #0284c7;
+            animation: bob 5s ease-in-out infinite 0.3s;
+        }
+
+        @keyframes bob {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-7px); }
+        }
+
+        /* =========================================================
+           Section Layout & Scroll Reveal
+           ========================================================= */
+        .section-block {
+            position: relative;
+            padding: 5.5rem 0;
+        }
+
+        .section-tag {
+            display: inline-block;
+            font-size: 0.85rem;
+            color: var(--teal-dark);
+            font-weight: 600;
+            margin-bottom: 0.35rem;
+        }
+
+        .section-title {
+            font-size: clamp(1.75rem, 3vw, 2.3rem);
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            color: var(--ink);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =========================================================
+           Experience Timeline
+           ========================================================= */
+        .timeline {
+            position: relative;
+            border-left: 2px solid rgba(79, 214, 183, 0.5);
+            padding-left: 1.75rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.75rem;
+        }
+
+        .timeline-item {
+            position: relative;
+            background: var(--surface);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.045);
+            backdrop-filter: blur(12px);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .timeline-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 32px rgba(15, 23, 42, 0.08);
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -2.26rem;
+            top: 1.65rem;
+            width: 14px;
+            height: 14px;
+            background: var(--teal);
+            border: 3px solid #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 0 4px rgba(79, 214, 183, 0.25);
+        }
+
+        .timeline-date {
+            font-size: 0.78rem;
+            color: var(--teal-dark);
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .timeline-list {
+            padding-left: 1.15rem;
+            margin-bottom: 0;
+            color: var(--muted);
+            font-size: 0.92rem;
+            line-height: 1.6;
+        }
+
+        .timeline-list li + li {
+            margin-top: 0.35rem;
+        }
+
+        /* =========================================================
+           Filter Buttons & Project Cards
+           ========================================================= */
+        .filter-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .filter-btn {
+            border: 1px solid var(--border-soft);
+            background: rgba(255, 255, 255, 0.78);
+            color: var(--muted);
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 0.45rem 1rem;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--teal);
+            color: var(--teal-dark);
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(120deg, var(--teal-dark) 0%, var(--purple) 100%);
+            border-color: transparent;
+            color: #fff;
+            box-shadow: 0 6px 16px rgba(37, 168, 139, 0.25);
+        }
+
+        .project-card {
+            background: var(--surface);
+            border: 1px solid var(--border-soft);
+            border-radius: 16px;
+            padding: 1.5rem;
+            cursor: pointer;
+            backdrop-filter: blur(12px);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--teal);
+            box-shadow: 0 18px 34px rgba(79, 214, 183, 0.16);
+        }
+
+        .project-icon-box {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: rgba(79, 214, 183, 0.15);
+            color: var(--teal-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .tech-tag {
+            font-size: 0.72rem;
+            background: #f1f5f9;
+            color: #334155;
+            padding: 0.22rem 0.58rem;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+        }
+
+        /* Modal Dotted Browser Mockup */
+        .porto-preview-box {
+            --dot-bg: #f8fafc;
+            --dot-color: #cbd5e1;
+            background:
+                radial-gradient(var(--dot-color) 1.5px, transparent 1.5px) 0 0 / 20px 20px,
+                var(--dot-bg);
+            padding: 1.25rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+        }
+
+        .browser-mock {
+            background: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 14px 32px rgba(15, 23, 42, 0.12);
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+        }
+
+        .browser-mock-bar {
+            background: #f1f5f9;
+            padding: 0.55rem 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .browser-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        /* =========================================================
+           Tech Stack Cards
+           ========================================================= */
+        .stack-card {
+            background: var(--surface);
+            border: 1px solid var(--border-soft);
+            border-radius: 16px;
+            padding: 1.5rem;
+            backdrop-filter: blur(12px);
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+
+        .stack-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(155, 93, 229, 0.45);
+        }
+
+        .gradient-badge {
+            border-radius: 999px;
+            background-image: linear-gradient(120deg, var(--teal-dark) 0%, var(--purple) 100%);
+            padding: 0.32rem 0.82rem;
+            color: #fff;
+            font-size: 0.78rem;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(37, 168, 139, 0.18);
+        }
+
+        /* =========================================================
+           Floating Left Social Sidebar
+           ========================================================= */
+        .sosmed-nav {
+            position: fixed;
+            left: 22px;
+            bottom: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .sosmed-pill {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(226, 232, 240, 0.9);
+            border-radius: 14px;
+            padding: 0.75rem 0.55rem;
+            box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+            margin-bottom: 0.75rem;
+        }
+
+        .sosmed-nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        .sosmed-nav ul li a {
+            color: var(--muted);
+            font-size: 1.25rem;
+            line-height: 1;
+            display: inline-flex;
+            padding: 0.25rem;
+            border-radius: 8px;
+            transition: color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .sosmed-nav ul li a:hover {
+            color: var(--teal-dark);
+            background: rgba(79, 214, 183, 0.14);
+            transform: translateY(-2px);
+        }
+
+        .sosmed-line {
+            width: 2px;
+            height: 76px;
+            background: linear-gradient(180deg, var(--teal), transparent);
+        }
+
+        /* =========================================================
+           Footer / Contact
+           ========================================================= */
+        .section-footer {
+            padding: 6rem 0 4.5rem;
+        }
+
+        .footer-card {
+            background: var(--surface-strong);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            border-radius: 24px;
+            padding: 3.5rem 2rem;
+            box-shadow: 0 20px 45px rgba(15, 23, 42, 0.06);
+            backdrop-filter: blur(12px);
+        }
+
+        /* =========================================================
+           Mobile Responsiveness
+           ========================================================= */
+        @media (max-width: 991.98px) {
+            .sosmed-nav {
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(255, 255, 255, 0.94);
+                backdrop-filter: blur(12px);
+                border-top: 1px solid #e2e8f0;
+                padding: 0.5rem 0;
+            }
+
+            .sosmed-pill {
+                background: transparent;
+                border: none;
+                box-shadow: none;
+                padding: 0;
+                margin-bottom: 0;
+            }
+
+            .sosmed-nav ul {
+                flex-direction: row;
+                gap: 2rem;
+            }
+
+            .sosmed-line {
+                display: none;
+            }
+
+            .section-footer {
+                padding-bottom: 6.5rem;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .floating-pill {
+                font-size: 0.72rem;
+                padding: 0.28rem 0.6rem;
+            }
+
+            .pill-laravel { left: 0; }
+            .pill-postgres { right: 0; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Animated Pastel Blurred Background -->
+    <div class="background-hero" aria-hidden="true">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+        <div class="blob blob-4"></div>
+        <div class="blob blob-5"></div>
+    </div>
+
+    <!-- Glassmorphic Sticky Top Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top custom-navbar" id="topNavbar">
+        <div class="container">
+            <a class="navbar-brand-code fw-bold font-mono" href="#hero">
+                &lt;<span>sigit.dev</span> /&gt;
+            </a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-label="Toggle navigation">
+                <span class="bi bi-list fs-2 text-dark"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+                <ul class="navbar-nav gap-lg-3 align-items-lg-center pt-3 pt-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="#experience" data-i18n="nav_experience">Experience</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#projects" data-i18n="nav_projects">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#skills" data-i18n="nav_skills">Tech Stack</a></li>
+                    <li class="nav-item my-2 my-lg-0">
+                        <div class="lang-switch" role="group" aria-label="Language switcher">
+                            <button type="button" class="lang-btn font-mono" data-lang="id">ID</button>
+                            <button type="button" class="lang-btn font-mono active" data-lang="en">EN</button>
+                        </div>
+                    </li>
+                    <li class="nav-item mt-1 mt-lg-0">
+                        <a class="btn btn-sm btn-purple px-3 py-2 text-white" href="#contact" data-i18n="nav_cta">Let's Talk</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <header id="hero" class="section-hero">
+            <div class="container">
+                <div class="row align-items-center gy-5 flex-column-reverse flex-lg-row">
+                    <!-- Left Intro -->
+                    <div class="col-lg-7 text-center text-lg-start reveal visible">
+                        <span class="role-pill font-mono mb-3">
+                            <i class="bi bi-lightning-charge-fill"></i>
+                            <span data-i18n="hero_role">Fullstack Developer &bull; Systems Integrator</span>
+                        </span>
+                        <h1 class="hero-heading mb-3">
+                            Sigit Wahyu<br>Wibowo
+                        </h1>
+                        <p class="lead text-secondary mb-3 mx-auto mx-lg-0" style="max-width: 540px;" data-i18n="hero_tagline">
+                            Building scalable web applications, backend APIs, and enterprise GIS systems from Indonesia.
+                        </p>
+                        <p class="small text-muted mb-4 fw-medium">
+                            <i class="bi bi-geo-alt-fill text-teal me-1"></i> <span data-i18n="hero_location">Indonesia</span>
+                            <span class="mx-2 text-secondary">|</span>
+                            <i class="bi bi-camera me-1"></i> <span data-i18n="hero_hobby">Photography Enthusiast</span>
+                        </p>
+                        <div class="d-flex gap-3 justify-content-center justify-content-lg-start flex-wrap">
+                            <a href="#projects" class="btn btn-purple px-4 py-2 shadow-sm">
+                                <span data-i18n="hero_btn_projects">View Projects</span> <i class="bi bi-arrow-right ms-1"></i>
+                            </a>
+                            <a href="https://github.com/sigitdev" target="_blank" rel="noopener" class="btn btn-ghost-dark px-4 py-2">
+                                <i class="bi bi-github me-1"></i> GitHub
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right Avatar & Floating Tech Badges -->
+                    <div class="col-lg-5 text-center reveal visible">
+                        <div class="avatar-orbit-stage">
+                            <div class="orbit-ring orbit-ring-1">
+                                <span class="orbit-dot"></span>
+                            </div>
+                            <div class="orbit-ring orbit-ring-2">
+                                <span class="orbit-dot orbit-dot-purple"></span>
+                            </div>
+
+                            <div class="hero-avatar-frame">
+                                <img
+                                    src="https://placehold.co/400x400/e2e8f0/1e293b?text=SW"
+                                    alt="Sigit Wahyu Wibowo"
+                                    class="hero-avatar-img"
+                                    onerror="this.src='https://placehold.co/400x400/cbd5e1/0f172a?text=SW'"
+                                >
+                            </div>
+
+                            <span class="floating-pill pill-laravel font-mono">
+                                <i class="bi bi-terminal"></i> Linux
+                            </span>
+                            <span class="floating-pill pill-postgres font-mono">
+                                <i class="bi bi-database"></i> PostgreSQL
+                            </span>
+                            <span class="floating-pill pill-node font-mono">
+                                <i class="bi bi-hexagon"></i> Node.js
+                            </span>
+                            <span class="floating-pill pill-docker font-mono">
+                                <i class="bi bi-box-seam"></i> Docker
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Work Experience Section -->
+        <section id="experience" class="section-block container">
+            <div class="row justify-content-between gy-5">
+                <div class="col-lg-4 reveal">
+                    <span class="section-tag font-mono" data-i18n="exp_tag">// career path</span>
+                    <h2 class="section-title mb-3" data-i18n="exp_title">Work Experience</h2>
+                    <p class="text-secondary mb-4" data-i18n="exp_subtitle">
+                        Over 9 years of experience designing, building, and maintaining web applications, RESTful APIs, and enterprise operational platforms.
+                    </p>
+                    <div class="d-inline-flex align-items-center gap-2 px-3 py-2 rounded-3 bg-white bg-opacity-75 border small text-secondary">
+                        <i class="bi bi-patch-check-fill text-teal"></i>
+                        <span data-i18n="exp_badge">End-to-End Delivery &amp; Architecture</span>
+                    </div>
+                </div>
+
+                <div class="col-lg-8 reveal">
+                    <div class="timeline">
+                        <article class="timeline-item">
+                            <span class="timeline-dot"></span>
+                            <div class="timeline-date font-mono" data-i18n="exp_1_date">July 2023 — Present</div>
+                            <h3 class="h5 fw-bold mb-1">PT Micronet Gigatech Indoglobal</h3>
+                            <p class="text-muted small fw-semibold mb-2" data-i18n="exp_1_role">Fullstack Developer / Technical Lead</p>
+                            <ul class="timeline-list">
+                                <li data-i18n="exp_1_b1">Gathering client requirements and translating them into clear technical specifications.</li>
+                                <li data-i18n="exp_1_b2">Selecting tech stacks, designing system mockups, and delegating engineering tasks to the team.</li>
+                                <li data-i18n="exp_1_b3">Coordinating feature releases, updates, and maintenance directly with stakeholders.</li>
+                            </ul>
+                        </article>
+
+                        <article class="timeline-item">
+                            <span class="timeline-dot"></span>
+                            <div class="timeline-date font-mono" data-i18n="exp_2_date">October 2022 — June 2023</div>
+                            <h3 class="h5 fw-bold mb-1">PT Indraco Global Indonesia</h3>
+                            <p class="text-muted small fw-semibold mb-2" data-i18n="exp_2_role">Software Developer</p>
+                            <ul class="timeline-list">
+                                <li data-i18n="exp_2_b1">Built internal automation tools to speed up content-to-email production workflows.</li>
+                                <li data-i18n="exp_2_b2">Integrated payment methods and synchronized loyalty point systems across services.</li>
+                                <li data-i18n="exp_2_b3">Implemented scheduled email blasting pipelines with the marketing division.</li>
+                            </ul>
+                        </article>
+
+                        <article class="timeline-item">
+                            <span class="timeline-dot"></span>
+                            <div class="timeline-date font-mono" data-i18n="exp_3_date">December 2016 — September 2022</div>
+                            <h3 class="h5 fw-bold mb-1">PT Micronet Gigatech Indoglobal</h3>
+                            <p class="text-muted small fw-semibold mb-2" data-i18n="exp_3_role">Web &amp; API Developer</p>
+                            <ul class="timeline-list">
+                                <li data-i18n="exp_3_b1">Developed web applications and RESTful API endpoints for enterprise clients.</li>
+                                <li data-i18n="exp_3_b2">Analyzed business processes, delivered progress reports, and conducted end-user training.</li>
+                            </ul>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Projects Section -->
+        <section id="projects" class="section-block container">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-5 reveal">
+                <div>
+                    <span class="section-tag font-mono" data-i18n="proj_tag">// selected work</span>
+                    <h2 class="section-title mb-1" data-i18n="proj_title">Featured Projects</h2>
+                    <p class="text-secondary mb-0" data-i18n="proj_subtitle">Filter by technology or click any card to preview.</p>
+                </div>
+
+                <!-- Interactive Filter Buttons -->
+                <div class="filter-group" id="projectFilters">
+                    <button class="filter-btn active" data-filter="all" data-i18n="filter_all">All</button>
+                    <button class="filter-btn" data-filter="laravel">Laravel</button>
+                    <button class="filter-btn" data-filter="php">PHP / CI</button>
+                    <button class="filter-btn" data-filter="node">Node.js</button>
+                    <button class="filter-btn" data-filter="java">Java / GIS</button>
+                    <button class="filter-btn" data-filter="mobile">Mobile</button>
+                </div>
+            </div>
+
+            <div id="projects-grid"></div>
+        </section>
+
+        <!-- Tech Stack Section -->
+        <section id="skills" class="section-block container">
+            <div class="mb-5 reveal">
+                <span class="section-tag font-mono" data-i18n="skills_tag">// toolbox</span>
+                <h2 class="section-title mb-1" data-i18n="skills_title">Tech Stack &amp; Infrastructure</h2>
+                <p class="text-secondary mb-0" data-i18n="skills_subtitle">Technologies I use to architect, build, and deploy reliable software.</p>
+            </div>
+
+            <div class="row g-4" id="stack-categories"></div>
+        </section>
+    </main>
+
+    <!-- Floating Social Sidebar -->
+    <aside class="sosmed-nav" aria-label="Social Links">
+        <div class="sosmed-pill">
+            <ul>
+                <li><a href="https://www.linkedin.com/in/sigit-wahyu-wibowo-48a971134" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a></li>
+                <li><a href="https://github.com/sigitdev" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi bi-github"></i></a></li>
+                <li><a href="https://www.instagram.com/langit_biroe_/" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a></li>
+                <li><a href="https://www.threads.com/@langit_biroe_" target="_blank" rel="noopener" aria-label="Threads"><i class="bi bi-threads"></i></a></li>
+            </ul>
+        </div>
+        <div class="sosmed-line"></div>
+    </aside>
+
+    <!-- Footer / Contact Section -->
+    <footer id="contact" class="section-footer">
+        <div class="container reveal">
+            <div class="footer-card text-center mx-auto" style="max-width: 760px;">
+                <span class="section-tag font-mono" data-i18n="contact_tag">// get in touch</span>
+                <h2 class="section-title mb-3" data-i18n="contact_title">Have an idea or project? Let's connect!</h2>
+                <p class="text-secondary mb-4 mx-auto" style="max-width: 500px;" data-i18n="contact_subtitle">
+                    Open for discussions on fullstack architecture, system integration, API development, or interesting collaborations.
+                </p>
+                <a href="mailto:sigitwahyu05@gmail.com" class="btn btn-purple btn-lg px-4 shadow">
+                    <span data-i18n="contact_btn">Send Email</span> <i class="bi bi-send ms-1"></i>
+                </a>
+                <p class="text-muted small mt-5 mb-0 font-mono" data-i18n="footer_copy">
+                    &copy; 2026 Sigit Wahyu Wibowo. Crafted with Bootstrap 5 &amp; clean code.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap Modal for Project Preview -->
+    <div class="modal fade" id="portoModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg rounded-4">
+                <div class="modal-header border-0 pb-0 px-4 pt-4">
+                    <div>
+                        <h5 class="modal-title fw-bold mb-1" id="portoModalTitle">Project Title</h5>
+                        <div class="text-teal small fw-semibold mb-2" id="portoModalSubtitle"></div>
+                        <div class="d-flex flex-wrap gap-1" id="portoModalTags"></div>
+                    </div>
+                    <button type="button" class="btn-close align-self-start" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body px-4 pb-4">
+                    <p class="text-secondary small mt-2 mb-3" id="portoModalDesc"></p>
+                    <div class="porto-preview-box" id="portoModalMockup">
+                        <!-- Rendered dynamically with inline SVG browser mockup -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        /* =========================================================
+           i18n Translations (EN & ID)
+           ========================================================= */
+        const translations = {
+            en: {
+                nav_experience: 'Experience',
+                nav_projects: 'Projects',
+                nav_skills: 'Tech Stack',
+                nav_cta: "Let's Talk",
+                hero_role: 'Fullstack Developer • Systems Integrator',
+                hero_tagline: 'Building scalable web applications, backend APIs, and enterprise GIS systems from Indonesia.',
+                hero_location: 'Indonesia',
+                hero_hobby: 'Photography Enthusiast',
+                hero_btn_projects: 'View Projects',
+                exp_tag: '// career path',
+                exp_title: 'Work Experience',
+                exp_subtitle: 'Over 9 years of experience designing, building, and maintaining web applications, RESTful APIs, and enterprise operational platforms.',
+                exp_badge: 'End-to-End Delivery & Architecture',
+                exp_1_date: 'July 2023 — Present',
+                exp_1_role: 'Fullstack Developer / Technical Lead',
+                exp_1_b1: 'Gathering client requirements and translating them into clear technical specifications.',
+                exp_1_b2: 'Selecting tech stacks, designing system mockups, and delegating engineering tasks to the team.',
+                exp_1_b3: 'Coordinating feature releases, updates, and maintenance directly with stakeholders.',
+                exp_2_date: 'October 2022 — June 2023',
+                exp_2_role: 'Software Developer',
+                exp_2_b1: 'Built internal automation tools to speed up content-to-email production workflows.',
+                exp_2_b2: 'Integrated payment methods and synchronized loyalty point systems across services.',
+                exp_2_b3: 'Implemented scheduled email blasting pipelines with the marketing division.',
+                exp_3_date: 'December 2016 — September 2022',
+                exp_3_role: 'Web & API Developer',
+                exp_3_b1: 'Developed web applications and RESTful API endpoints for enterprise clients.',
+                exp_3_b2: 'Analyzed business processes, delivered progress reports, and conducted end-user training.',
+                proj_tag: '// selected work',
+                proj_title: 'Featured Projects',
+                proj_subtitle: 'Filter by technology or click any card to preview.',
+                proj_group_main: 'Main Applications',
+                proj_group_tools: 'Tools Applications',
+                proj_empty: 'No projects in this category for the selected filter.',
+                filter_all: 'All',
+                skills_tag: '// toolbox',
+                skills_title: 'Tech Stack & Infrastructure',
+                skills_subtitle: 'Technologies I use to architect, build, and deploy reliable software.',
+                contact_tag: '// get in touch',
+                contact_title: "Have an idea or project? Let's connect!",
+                contact_subtitle: 'Open for discussions on fullstack architecture, system integration, API development, or interesting collaborations.',
+                contact_btn: 'Send Email',
+                footer_copy: '© 2026 Sigit Wahyu Wibowo. Crafted with Bootstrap 5 & clean code.'
+            },
+            id: {
+                nav_experience: 'Pengalaman',
+                nav_projects: 'Proyek',
+                nav_skills: 'Teknologi',
+                nav_cta: 'Hubungi Saya',
+                hero_role: 'Fullstack Developer • Integrator Sistem',
+                hero_tagline: 'Membangun aplikasi web yang skalabel, API backend, dan sistem GIS enterprise dari Indonesia.',
+                hero_location: 'Indonesia',
+                hero_hobby: 'Penggemar Fotografi',
+                hero_btn_projects: 'Lihat Proyek',
+                exp_tag: '// perjalanan karier',
+                exp_title: 'Pengalaman Kerja',
+                exp_subtitle: 'Lebih dari 9 tahun pengalaman merancang, membangun, dan memelihara aplikasi web, RESTful API, serta platform operasional enterprise.',
+                exp_badge: 'Pengembangan & Arsitektur End-to-End',
+                exp_1_date: 'Juli 2023 — Sekarang',
+                exp_1_role: 'Fullstack Developer / Technical Lead',
+                exp_1_b1: 'Mengumpulkan kebutuhan klien dan menerjemahkannya ke dalam spesifikasi teknis yang jelas.',
+                exp_1_b2: 'Menentukan tech stack, merancang mockup sistem, dan membagi tugas teknis ke dalam tim.',
+                exp_1_b3: 'Mengoordinasikan rilis fitur, pembaruan, dan pemeliharaan langsung bersama pemangku kepentingan.',
+                exp_2_date: 'Oktober 2022 — Juni 2023',
+                exp_2_role: 'Software Developer',
+                exp_2_b1: 'Membangun alat otomasi internal untuk mempercepat alur produksi konten menjadi email siap kirim.',
+                exp_2_b2: 'Mengintegrasikan metode pembayaran dan menyinkronkan sistem poin loyalitas lintas layanan.',
+                exp_2_b3: 'Mengimplementasikan pipeline pengiriman email terjadwal bersama divisi pemasaran.',
+                exp_3_date: 'Desember 2016 — September 2022',
+                exp_3_role: 'Web & API Developer',
+                exp_3_b1: 'Mengembangkan aplikasi web dan endpoint RESTful API untuk klien enterprise.',
+                exp_3_b2: 'Menganalisis proses bisnis, menyampaikan laporan progres, dan mengadakan pelatihan pengguna.',
+                proj_tag: '// karya pilihan',
+                proj_title: 'Proyek Unggulan',
+                proj_subtitle: 'Filter berdasarkan teknologi atau klik kartu untuk melihat pratinjau.',
+                proj_group_main: 'Main Application',
+                proj_group_tools: 'Tools Application',
+                proj_empty: 'Tidak ada proyek pada kategori ini untuk filter yang dipilih.',
+                filter_all: 'Semua',
+                skills_tag: '// keahlian',
+                skills_title: 'Tech Stack & Infrastruktur',
+                skills_subtitle: 'Teknologi yang saya gunakan untuk merancang, membangun, dan menerapkan perangkat lunak yang andal.',
+                contact_tag: '// mari terhubung',
+                contact_title: 'Punya ide atau proyek? Mari berdiskusi!',
+                contact_subtitle: 'Terbuka untuk diskusi seputar arsitektur fullstack, integrasi sistem, pengembangan API, atau kolaborasi menarik.',
+                contact_btn: 'Kirim Email',
+                footer_copy: '© 2026 Sigit Wahyu Wibowo. Dibangun dengan Bootstrap 5 & kode yang bersih.'
+            }
+        };
+
+        /* =========================================================
+           Data: Projects & Tech Stack (Bilingual)
+           ========================================================= */
+        const projects = [
+            // --- Main Applications (Newest First) ---
+            {
+                id: 6,
+                group: 'main',
+                title: 'LEI-Optima',
+                subtitle: {
+                    en: 'Subscription & Utility Request Portal',
+                    id: 'Monitoring Langganan & Pengajuan Utilitas'
+                },
+                desc: {
+                    en: 'Frontend application for monitoring subscriptions and submitting utility requests for PT Lamong Energi Indonesia consumers.',
+                    id: 'Aplikasi frontend untuk monitoring langganan dan pengajuan utilitas bagi konsumen PT Lamong Energi Indonesia.'
+                },
+                stack: ['CI4', 'Redis', 'Node.js', 'MySQL', 'Docker'],
+                category: 'php',
+                accent: '#0ea5e9',
+                icon: 'bi-lightning-charge'
+            },
+            {
+                id: 7,
+                group: 'main',
+                title: 'MEPS',
+                subtitle: {
+                    en: 'Marine Equipment & Port Service',
+                    id: 'Pengelolaan Utilitas & Invoicing'
+                },
+                desc: {
+                    en: 'Utility management and invoicing application for PT Lamong Energi Indonesia.',
+                    id: 'Aplikasi pengelolaan utilitas dan invoicing PT Lamong Energi Indonesia.'
+                },
+                stack: ['CI3', 'MySQL'],
+                category: 'php',
+                accent: '#6366f1',
+                icon: 'bi-receipt'
+            },
+            {
+                id: 1,
+                group: 'main',
+                title: 'e-IKA',
+                subtitle: {
+                    en: 'Work Instruction Document Builder',
+                    id: 'Pembuat Dokumen Instruksi Kerja'
+                },
+                desc: {
+                    en: 'Web-based builder to standardize, draft, version, and manage operational work instruction documents across departments.',
+                    id: 'Aplikasi berbasis web untuk menstandarkan, menyusun, mengelola versi, dan mengatur dokumen instruksi kerja operasional lintas departemen.'
+                },
+                stack: ['Laravel', 'MySQL', 'Bootstrap'],
+                category: 'laravel',
+                accent: '#4fd6b7',
+                icon: 'bi-file-earmark-richtext'
+            },
+            {
+                id: 10,
+                group: 'main',
+                title: 'PMSAPB Asset',
+                subtitle: {
+                    en: 'Mobile Asset & Inventory Management',
+                    id: 'Aplikasi Mobile Manajemen Aset & Inventarisasi'
+                },
+                desc: {
+                    en: 'Mobile application for asset management and inventory tracking with direct label printing using portable label printer devices.',
+                    id: 'Aplikasi mobile untuk manajemen aset dan inventarisasi yang dilengkapi fitur cetak label langsung menggunakan perangkat printer label.'
+                },
+                stack: ['Java', 'PostgreSQL'],
+                category: 'mobile',
+                accent: '#0d9488',
+                icon: 'bi-phone'
+            },
+            {
+                id: 4,
+                group: 'main',
+                title: 'Supresso Online Store',
+                subtitle: {
+                    en: 'E-Commerce Platform',
+                    id: 'Platform E-Commerce'
+                },
+                desc: {
+                    en: 'Customer-facing online store for the Supresso brand featuring product catalog, cart, payment integration, and order tracking.',
+                    id: 'Toko daring resmi untuk merek Supresso yang dilengkapi katalog produk, keranjang, integrasi pembayaran, dan pelacakan pesanan.'
+                },
+                stack: ['Laravel', 'MySQL', 'Bootstrap'],
+                category: 'laravel',
+                accent: '#f59e0b',
+                icon: 'bi-bag-check'
+            },
+            {
+                id: 5,
+                group: 'main',
+                title: 'E-Farming',
+                subtitle: {
+                    en: 'Sugarcane Field Registration & GIS',
+                    id: 'Registrasi Lahan Tebu & GIS'
+                },
+                desc: {
+                    en: 'Enterprise platform for sugarcane field registration paired with interactive GIS spatial mapping and monitoring.',
+                    id: 'Platform enterprise untuk registrasi lahan tebu yang dilengkapi pemetaan spasial dan pemantauan GIS interaktif.'
+                },
+                stack: ['Java', 'PostgreSQL', 'GeoServer', 'Struts', 'Hibernate', 'OpenLayers'],
+                category: 'java',
+                accent: '#10b981',
+                icon: 'bi-map'
+            },
+
+            // --- Tools Applications (Newest First) ---
+            {
+                id: 9,
+                group: 'tools',
+                title: 'monas',
+                subtitle: {
+                    en: 'Monitoring Your Apps & Services',
+                    id: 'Dashboard Manajemen & Kontrol Server'
+                },
+                desc: {
+                    en: 'Frontend dashboard for monitoring and controlling PM2, Docker, and systemd services registered via agentx.',
+                    id: 'Frontend / dashboard manajemen server untuk monitoring sekaligus mengontrol service PM2, Docker, hingga systemd yang didaftarkan pada agentx.'
+                },
+                stack: ['Node.js', 'SQLite', 'MQTT', 'Docker'],
+                category: 'node',
+                accent: '#ec4899',
+                icon: 'bi-speedometer2'
+            },
+            {
+                id: 8,
+                group: 'tools',
+                title: 'agentx',
+                subtitle: {
+                    en: 'Server Monitoring Agent Service',
+                    id: 'Service Agent Monitoring Server'
+                },
+                desc: {
+                    en: 'Lightweight agent service for monitoring PM2, Docker containers, server resources, and overall system health.',
+                    id: 'Service agent ringan untuk monitoring PM2, Docker, resource, dan sistem server.'
+                },
+                stack: ['Node.js'],
+                category: 'node',
+                accent: '#22c55e',
+                icon: 'bi-cpu'
+            },
+            {
+                id: 2,
+                group: 'tools',
+                title: 'Cosmo Sender',
+                subtitle: {
+                    en: 'Email Blasting & Content Manager',
+                    id: 'Pengelola Konten & Email Blasting'
+                },
+                desc: {
+                    en: 'Internal web application for designing email templates, managing contact lists, and running scheduled bulk email campaigns.',
+                    id: 'Aplikasi web internal untuk merancang templat email, mengelola daftar kontak, dan menjalankan kampanye email massal terjadwal.'
+                },
+                stack: ['Vanilla PHP', 'MySQL', 'Bootstrap'],
+                category: 'php',
+                accent: '#9b5de5',
+                icon: 'bi-envelope-paper'
+            },
+            {
+                id: 3,
+                group: 'tools',
+                title: 'Supresso DSS',
+                subtitle: {
+                    en: 'Discount Scheduling Service',
+                    id: 'Layanan Penjadwalan Diskon'
+                },
+                desc: {
+                    en: 'Service to configure product discounts across the Supresso Online Store with automated scheduled triggers per event.',
+                    id: 'Layanan untuk mengonfigurasi diskon produk di Supresso Online Store dengan pemicu jadwal otomatis per acara.'
+                },
+                stack: ['Vanilla PHP', 'MySQL', 'Bootstrap'],
+                category: 'php',
+                accent: '#38bdf8',
+                icon: 'bi-percent'
+            }
+        ];
+
+        const stackCategories = [
+            {
+                category: { en: 'Backend & API', id: 'Backend & API' },
+                icon: 'bi-hdd-stack',
+                items: ['PHP', 'Laravel', 'Node.js', 'Fastify', 'Swagger', 'Spring Boot', 'Java']
+            },
+            {
+                category: { en: 'Frontend', id: 'Frontend' },
+                icon: 'bi-layout-text-window-reverse',
+                items: ['JavaScript', 'jQuery', 'CSS', 'Bootstrap']
+            },
+            {
+                category: { en: 'Database & GIS', id: 'Database & GIS' },
+                icon: 'bi-database',
+                items: ['PostgreSQL', 'MySQL', 'MongoDB', 'GeoServer', 'OpenLayers']
+            },
+            {
+                category: { en: 'DevOps & Infrastructure', id: 'DevOps & Infrastruktur' },
+                icon: 'bi-boxes',
+                items: ['Docker', 'Linux', 'Nginx', 'Git']
+            }
+        ];
+
+        let currentLang = localStorage.getItem('portfolio_lang') || 'en';
+        let currentFilter = 'all';
+
+        /* =========================================================
+           Render Functions
+           ========================================================= */
+        function renderProjectCard(p) {
+            return `
+                <div class="col-md-6 col-lg-4 reveal visible">
+                    <div class="project-card h-100 d-flex flex-column justify-content-between" onclick="openProject(${p.id})" role="button" tabindex="0">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div class="project-icon-box">
+                                    <i class="bi ${p.icon}"></i>
+                                </div>
+                                <i class="bi bi-arrows-fullscreen text-muted small" title="${currentLang === 'id' ? 'Pratinjau' : 'Preview'}"></i>
+                            </div>
+                            <h3 class="h5 fw-bold mb-1">${p.title}</h3>
+                            <div class="text-teal small fw-semibold mb-2">${p.subtitle[currentLang]}</div>
+                            <p class="text-secondary small mb-3">${p.desc[currentLang]}</p>
+                        </div>
+                        <div class="d-flex flex-wrap gap-1 pt-3 border-top">
+                            ${p.stack.map(s => `<span class="tech-tag font-mono">${s}</span>`).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderProjects(filter = currentFilter) {
+            currentFilter = filter;
+            const container = document.getElementById('projects-grid');
+            const filtered = filter === 'all'
+                ? projects
+                : projects.filter(p => p.category === filter);
+
+            const mainApps = filtered.filter(p => p.group === 'main');
+            const toolsApps = filtered.filter(p => p.group === 'tools');
+            const dict = translations[currentLang];
+
+            const renderGroup = (title, icon, items, extraClass = '') => {
+                if (items.length === 0) return '';
+                return `
+                    <div class="${extraClass}">
+                        <div class="d-flex align-items-center gap-2 mb-3">
+                            <i class="bi ${icon} text-teal fs-5"></i>
+                            <h3 class="h5 fw-bold mb-0">${title}</h3>
+                            <span class="badge rounded-pill bg-light text-secondary border font-mono">${items.length}</span>
+                        </div>
+                        <div class="row g-4">
+                            ${items.map(renderProjectCard).join('')}
+                        </div>
+                    </div>
+                `;
+            };
+
+            const mainHtml = renderGroup(dict.proj_group_main, 'bi-grid-1x2', mainApps);
+            const toolsHtml = renderGroup(dict.proj_group_tools, 'bi-tools', toolsApps, mainApps.length ? 'mt-5 pt-2' : '');
+
+            container.innerHTML = (mainHtml + toolsHtml) || `
+                <div class="text-center text-muted py-5">
+                    <i class="bi bi-folder-x fs-2 d-block mb-2"></i>
+                    ${dict.proj_empty}
+                </div>
+            `;
+        }
+
+        function renderStack() {
+            const container = document.getElementById('stack-categories');
+            container.innerHTML = stackCategories.map(group => `
+                <div class="col-md-6 col-lg-3 reveal visible">
+                    <div class="stack-card h-100">
+                        <div class="d-flex align-items-center gap-2 mb-3">
+                            <i class="bi ${group.icon} text-teal fs-5"></i>
+                            <h3 class="h6 fw-bold mb-0">${group.category[currentLang]}</h3>
+                        </div>
+                        <div class="d-flex flex-wrap gap-2">
+                            ${group.items.map(item => `<span class="gradient-badge">${item}</span>`).join('')}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function buildBrowserMockup(project) {
+            return `
+                <div class="browser-mock">
+                    <div class="browser-mock-bar">
+                        <span class="browser-dot" style="background:#ef4444;"></span>
+                        <span class="browser-dot" style="background:#f59e0b;"></span>
+                        <span class="browser-dot" style="background:#22c55e;"></span>
+                        <span class="ms-2 font-mono text-muted" style="font-size:0.72rem;">${project.title.toLowerCase().replace(/\s+/g, '-')}.sigit.dev</span>
+                    </div>
+                    <div class="p-4" style="background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);">
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="d-inline-flex align-items-center justify-content-center rounded-2 text-white" style="width:32px;height:32px;background:${project.accent};">
+                                    <i class="bi ${project.icon}"></i>
+                                </span>
+                                <span class="fw-bold">${project.title}</span>
+                            </div>
+                            <span class="badge rounded-pill font-mono" style="background:${project.accent}22;color:${project.accent};border:1px solid ${project.accent}55;">
+                                ${project.category === 'mobile' ? 'Mobile App' : (project.group === 'main' ? 'Main App' : 'Tool')}
+                            </span>
+                        </div>
+                        <div class="row g-2 mb-3">
+                            <div class="col-4"><div class="p-3 rounded-3 bg-white border"><div class="rounded bg-light mb-2" style="height:8px;width:60%;"></div><div class="rounded" style="height:18px;width:45%;background:${project.accent}44;"></div></div></div>
+                            <div class="col-4"><div class="p-3 rounded-3 bg-white border"><div class="rounded bg-light mb-2" style="height:8px;width:70%;"></div><div class="rounded" style="height:18px;width:55%;background:${project.accent}33;"></div></div></div>
+                            <div class="col-4"><div class="p-3 rounded-3 bg-white border"><div class="rounded bg-light mb-2" style="height:8px;width:50%;"></div><div class="rounded" style="height:18px;width:40%;background:${project.accent}55;"></div></div></div>
+                        </div>
+                        <div class="p-3 rounded-3 bg-white border">
+                            <div class="rounded bg-light mb-2" style="height:10px;width:85%;"></div>
+                            <div class="rounded bg-light mb-2" style="height:10px;width:72%;"></div>
+                            <div class="rounded bg-light" style="height:10px;width:54%;"></div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function applyLanguage(lang) {
+            currentLang = translations[lang] ? lang : 'en';
+            localStorage.setItem('portfolio_lang', currentLang);
+            document.documentElement.lang = currentLang;
+
+            // Update active switcher button state
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.lang === currentLang);
+            });
+
+            // Translate static UI elements
+            const dict = translations[currentLang];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) {
+                    el.textContent = dict[key];
+                }
+            });
+
+            renderProjects(currentFilter);
+            renderStack();
+        }
+
+        function openProject(id) {
+            const project = projects.find(p => p.id === id);
+            if (!project) return;
+
+            document.getElementById('portoModalTitle').textContent = project.title;
+            document.getElementById('portoModalSubtitle').textContent = project.subtitle[currentLang];
+            document.getElementById('portoModalDesc').textContent = project.desc[currentLang];
+            document.getElementById('portoModalTags').innerHTML = project.stack
+                .map(s => `<span class="tech-tag font-mono">${s}</span>`)
+                .join('');
+            document.getElementById('portoModalMockup').innerHTML = buildBrowserMockup(project);
+
+            const modal = new bootstrap.Modal(document.getElementById('portoModal'));
+            modal.show();
+        }
+
+        /* =========================================================
+           Initialization & Events
+           ========================================================= */
+        document.addEventListener('DOMContentLoaded', () => {
+            applyLanguage(currentLang);
+
+            // Language Switcher Buttons
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    applyLanguage(btn.dataset.lang);
+                });
+            });
+
+            // Filter Buttons
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    renderProjects(btn.dataset.filter);
+                });
+            });
+
+            // Sticky Navbar Scroll Effect
+            const navbar = document.getElementById('topNavbar');
+            window.addEventListener('scroll', () => {
+                navbar.classList.toggle('scrolled', window.scrollY > 36);
+            });
+
+            // Scroll Reveal Observer (AOS-like)
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+        });
+    </script>
+</body>
+
+</html>
